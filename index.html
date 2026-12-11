@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bin 老師 韓文教室</title>
+<meta name="claude:search" content="Bin 老師 韓文教室 is a Korean study game for Traditional Chinese (Taiwan) speakers built on the TOPIK I and TOPIK II word and grammar lists. Learners enter a name, study 20 words and 5 grammar points per numbered DAY with saved progress, practise with flashcards, listening, meaning and fill-in-the-blank quizzes, and take random review tests. Every word and example sentence has Chinese meaning and Korean audio. The header shows Namsan Tower, a ramen pot and floating Hangul letters.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, bright, classroom-game energy for adult beginners in Taiwan
+   IDEA: a handheld quiz console run by Bin teacher's avatar, Korean flag blue/red
+   PICTURE: the live game stage itself, teacher avatar beside the card
+   COLOUR and TYPE: royal blue field, taegeuk red accent, milk-tea yellow; Jua for Hangul, Noto Sans TC for Chinese
+   LAYOUT: modest title, mode tabs, the stage, then the word bank */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f131d);--ink:light-dark(#141a2b,#eef1f8);--mut:light-dark(#5b6479,#a3abbd);--card:light-dark(#fff,#1a2030);--line:light-dark(#dde2ee,#2b3346);--blue:light-dark(#1d4fb8,#5b8bf0);--red:light-dark(#d9362b,#ff6b5e);--tea:light-dark(#ffc93c,#ffc93c);--ok:light-dark(#11865a,#3fd197);--soft:light-dark(#e8eefc,#1e2a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.ko{font-family:"Jua","Noto Sans TC",sans-serif;font-weight:400}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:980px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;overflow:hidden;background:linear-gradient(180deg,#2458c4 0%,#3f7ee0 62%,#79acf5 100%);color:#fff;padding-top:clamp(30px,4vw,52px);padding-bottom:84px;min-height:330px}
+.top::before{content:"";position:absolute;inset:0 0 auto 0;height:12px;background:repeating-linear-gradient(90deg,#e0402f 0 28px,#ffc93c 28px 56px,#3e9a67 56px 84px,#fff 84px 112px,#f37ea0 112px 140px,#1d3f9e 140px 168px)}
+.top .wrap{position:relative;z-index:1}
+.scene{position:absolute;right:0;bottom:0;width:640px;height:300px;z-index:0}
+.jamo span{position:absolute;font-family:"Jua",sans-serif;color:#fff;opacity:.13;line-height:1;pointer-events:none}
+.brand{display:flex;gap:18px;align-items:center;max-width:560px}.bin{width:128px;height:128px;flex:none;border-radius:50%;object-fit:cover;background:#fff;border:4px solid #ffc93c;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.sub{margin:6px 0 0;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.abc{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18);font:400 17px "Jua",sans-serif;letter-spacing:.25em}
+.prog{margin-top:16px;max-width:380px}.prog b{font-size:20px}
+.ren{min-height:32px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;margin-left:4px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--tea);width:0;transition:width .4s}
+@media(max-width:760px){.top{padding-bottom:0;min-height:0}.scene{position:relative;display:block;width:calc(100% + 2*max(5vw,16px));margin:6px calc(-1*max(5vw,16px)) 0;height:min(230px,48vw)}.console{margin-top:-40px!important}.bin{width:84px;height:84px}.brand{gap:12px}}
+h1{margin:0;font:400 clamp(30px,5vw,46px)/1.05 "Jua","Noto Sans TC",sans-serif;text-wrap:balance;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+</style>
+<header class="band top"><div class="jamo" aria-hidden="true"><span style="left:2%;top:18%;font-size:96px">ㄱ</span><span style="left:30%;top:6%;font-size:70px">ㄴ</span><span style="left:44%;top:46%;font-size:84px">ㄷ</span><span style="left:12%;top:62%;font-size:64px">ㄹ</span><span style="left:56%;top:12%;font-size:56px">ㅁ</span><span style="left:36%;top:70%;font-size:58px">ㅂ</span></div><div class="wrap">
+  <div class="brand"><img class="bin" src="bin.jpg" alt="Bin 老師">
+<div><h1>Bin 老師<br>韓文教室</h1><p class="sub"><b style="font-size:17px">TOPIK 單字・文法</b>・<span class="ko">토픽 Ⅰ·Ⅱ</span><br>單字每天 20 個、文法每天 5 個，DAY 1、DAY 2 一步步學</p><span class="abc">ㄱㄴㄷㄹㅁㅂㅅ 가나다라</span></div></div>
+  <div class="prog"><div><span id="who"></span>單字 <b id="knownN">0</b>/<span id="totalN">0</span>・文法 <b id="gramN">0</b>/<span id="gTotN">0</span> <button class="ren" id="rename">改名字</button> <button class="ren" id="askBtn">問老師</button> <button class="ren" id="codeBtn">學習代碼</button></div><div class="bar"><i id="knownBar"></i></div></div>
+</div><svg class="scene" viewBox="0 0 640 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="pot" x1="0" x2="1"><stop offset="0" stop-color="#f0a81c"/><stop offset=".35" stop-color="#ffd257"/><stop offset=".55" stop-color="#f7bd2d"/><stop offset="1" stop-color="#d88f12"/></linearGradient>
+<linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d2e3"/></linearGradient>
+</defs>
+<g fill="#fff" opacity=".9">
+<path d="M70 70a16 16 0 0 1 30-8a14 14 0 0 1 24 10h-58a8 8 0 0 1 4-2z"/>
+<path d="M230 40a14 14 0 0 1 26-6a12 12 0 0 1 20 8h-50a7 7 0 0 1 4-2z" opacity=".8"/>
+</g>
+<g font-family="Jua,'Noto Sans TC',sans-serif" text-anchor="middle">
+<text x="474" y="66" font-size="38" fill="#ffc93c" transform="rotate(-12 474 66)">ㄱ</text>
+<text x="612" y="58" font-size="30" fill="#ff9fb6" transform="rotate(10 612 58)">ㄴ</text>
+<text x="300" y="132" font-size="30" fill="#fff" opacity=".85" transform="rotate(8 300 132)">ㄷ</text>
+<text x="520" y="22" font-size="24" fill="#a8f0c6" transform="rotate(-6 520 22)">ㄹ</text>
+<text x="190" y="110" font-size="26" fill="#ffc93c" transform="rotate(-10 190 110)">ㅎ</text>
+<text x="452" y="134" font-size="22" fill="#fff" opacity=".8">ㅏ</text>
+<text x="620" y="128" font-size="22" fill="#ffc93c" transform="rotate(14 620 128)">ㅇ</text>
+</g>
+<path d="M0 300V286C60 262 150 214 230 214C270 190 330 182 380 186C450 190 520 214 640 210V300Z" fill="#2f7d57"/>
+<path d="M150 300C220 250 300 172 384 168C470 164 540 236 620 300Z" fill="#3e9a67"/>
+<g fill="#2f8a5a"><circle cx="300" cy="200" r="9"/><circle cx="316" cy="190" r="10"/><circle cx="334" cy="182" r="9"/><circle cx="352" cy="176" r="8"/><circle cx="420" cy="176" r="8"/><circle cx="438" cy="183" r="9"/><circle cx="456" cy="192" r="10"/><circle cx="472" cy="203" r="9"/></g>
+<g transform="translate(386 0)">
+<rect x="-14" y="156" width="28" height="14" rx="3" fill="#dfe5f0"/>
+<path d="M-7 158L-4 86H4L7 158Z" fill="url(#tw)"/>
+<path d="M-26 86h52l-6 10h-40z" fill="#e9eef6"/>
+<rect x="-22" y="72" width="44" height="14" rx="5" fill="url(#tw)"/>
+<rect x="-22" y="77" width="44" height="3" fill="#7aa4e6"/>
+<path d="M-16 72h32l-4-8h-24z" fill="#dfe5f0"/>
+<rect x="-2.5" y="20" width="5" height="44" fill="#eef2f8"/>
+<rect x="-2.5" y="28" width="5" height="5" fill="#e0402f"/><rect x="-2.5" y="40" width="5" height="5" fill="#e0402f"/><rect x="-2.5" y="52" width="5" height="5" fill="#e0402f"/>
+<circle cx="0" cy="18" r="3" fill="#e0402f"/>
+</g>
+<g fill="#16357c">
+<rect x="0" y="246" width="34" height="54"/><rect x="38" y="228" width="26" height="72"/><rect x="68" y="254" width="40" height="46"/><rect x="112" y="238" width="22" height="62"/><rect x="138" y="260" width="46" height="40"/><rect x="188" y="250" width="24" height="50"/><rect x="216" y="266" width="44" height="34"/>
+</g>
+<g fill="#ffd66b"><rect x="44" y="236" width="4" height="5"/><rect x="54" y="248" width="4" height="5"/><rect x="44" y="260" width="4" height="5"/><rect x="8" y="256" width="4" height="5"/><rect x="20" y="270" width="4" height="5"/><rect x="118" y="248" width="4" height="5"/><rect x="124" y="262" width="4" height="5"/><rect x="80" y="264" width="4" height="5"/><rect x="194" y="260" width="4" height="5"/><rect x="150" y="270" width="4" height="5"/></g>
+<g transform="translate(540 170)">
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M-22 -40q-8 -12 0 -22q8 -10 0 -22"/><path d="M0 -44q-8 -12 0 -22q8 -10 0 -22"/><path d="M22 -40q-8 -12 0 -22q8 -10 0 -22"/></g>
+<path d="M-30 -58L18 -10" stroke="#b9c1cf" stroke-width="5" stroke-linecap="round"/><path d="M-14 -66L26 -14" stroke="#d6dbe5" stroke-width="5" stroke-linecap="round"/>
+<path d="M-74 -6h-14a6 6 0 0 0 0 12h14" fill="none" stroke="#d88f12" stroke-width="5"/>
+<path d="M74 -6h14a6 6 0 0 1 0 12h-14" fill="none" stroke="#d88f12" stroke-width="5"/>
+<path d="M-76 -8H76L70 48A14 14 0 0 1 56 60H-56A14 14 0 0 1 -70 48Z" fill="url(#pot)"/>
+<path d="M-60 6v40M-40 4v46M40 4v46M60 6v40" stroke="#e7a21f" stroke-width="3" opacity=".6"/>
+<ellipse cx="0" cy="-8" rx="78" ry="16" fill="#e8a11c"/>
+<ellipse cx="0" cy="-8" rx="70" ry="12" fill="#d9521f"/>
+<ellipse cx="0" cy="-9" rx="62" ry="9" fill="#f3d28b"/>
+<g fill="none" stroke="#e3b257" stroke-width="2.4" stroke-linecap="round"><path d="M-54 -10q6-5 12 0t12 0t12 0"/><path d="M-6 -6q6-5 12 0t12 0t12 0"/><path d="M-40 -4q6-5 12 0t12 0"/><path d="M18 -12q6-5 12 0t12 0"/></g>
+<ellipse cx="-20" cy="-11" rx="16" ry="7" fill="#fff"/><ellipse cx="-20" cy="-11" rx="7" ry="4.5" fill="#ffb21e"/>
+<g fill="#4caf50"><circle cx="18" cy="-8" r="3"/><circle cx="28" cy="-12" r="3"/><circle cx="36" cy="-6" r="3"/><circle cx="8" cy="-14" r="2.6"/></g>
+<path d="M-60 16q20 -6 30 0" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+</g>
+</svg>
+</header>
+
+<style>
+.console{position:relative;z-index:2;margin-top:-64px;padding:0 max(5vw,16px)}
+.box{max-width:1000px;margin:0 auto;background:var(--card);border-radius:22px;box-shadow:0 18px 40px -18px rgba(20,30,70,.35);border:1px solid var(--line);overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{padding:12px 6px;font-weight:700;color:var(--mut);border-bottom:4px solid transparent;font-size:16px}
+.tabs button[aria-selected=true]{color:var(--blue);border-color:var(--red)}
+.tabs small{display:block;font-weight:400;font-size:13px}
+.filt{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.chip{min-height:36px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px;flex-wrap:wrap}
+.stat{font-weight:700}.stat span{color:var(--mut);font-weight:400;font-size:14px;margin-right:4px}
+.combo{color:var(--red)}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;padding:6px 22px 26px;align-items:start}
+.mascot{position:relative;text-align:center}
+.mascot .av{width:124px;height:124px;border-radius:50%;object-fit:cover;background:#fff;border:4px solid var(--tea);display:block;margin:0 auto}
+.mascot.hop .av{animation:hop .5s}
+@keyframes hop{40%{transform:translateY(-14px) rotate(-4deg)}}
+.bubble{background:var(--soft);border-radius:14px;padding:8px 10px;font-size:14px;margin-top:4px;position:relative}
+.bubble::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:var(--soft)}
+.q{min-height:340px;display:flex;flex-direction:column;gap:14px}
+.ask{color:var(--mut);font-size:15px;margin:0}
+.ttl{font:400 clamp(26px,4vw,34px)/1.15 "Jua","Noto Sans TC",sans-serif;margin:0;color:var(--blue)}
+.word{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.word .ko{font-size:clamp(40px,8vw,64px);line-height:1.1;color:var(--blue)}
+.sent{font:400 clamp(22px,3.6vw,28px)/1.45 "Jua","Noto Sans TC",sans-serif;color:var(--ink)}
+.blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--red);color:var(--red);text-align:center}
+.spk{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 0 light-dark(#a3241b,#b8382f)}
+.spk:active{transform:translateY(3px);box-shadow:none}.spk svg{width:28px;height:28px}
+.spk.big{width:110px;height:110px}.spk.big svg{width:54px;height:54px}
+.spk.sm{width:40px;height:40px;box-shadow:none}.spk.sm svg{width:20px;height:20px}
+.hint{font-size:15px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;font-size:18px;font-weight:700;min-height:60px;transition:transform .1s}
+.opt:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
+.opt.ko{font:400 23px "Jua","Noto Sans TC",sans-serif}
+.opt.right{border-color:var(--ok);background:light-dark(#e3f7ee,#123527)}
+.opt.wrong{border-color:var(--red);background:light-dark(#fde7e5,#3a1714)}
+.opt:disabled{cursor:default}
+.fb{min-height:52px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.fb p{margin:0;font-weight:700}
+.go{background:var(--blue);color:#fff;border-radius:12px;padding:10px 22px;font-weight:700}
+.go.alt{background:var(--soft);color:var(--ink)}.go.red{background:var(--red)}
+.flip{perspective:900px;cursor:pointer;border:0;padding:0;width:100%;min-height:220px;text-align:center}
+.flip .in{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backface-visibility:hidden;padding:16px}
+.front{background:var(--soft)}.front .ko{font-size:clamp(44px,9vw,70px);color:var(--blue)}
+.back{background:var(--blue);color:#fff;transform:rotateY(180deg)}.back .zh{font-size:clamp(26px,5vw,34px);font-weight:900}.back .ko{font-size:26px;color:var(--tea)}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--tea);color:#3a2a00}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}.row.l{justify-content:flex-start}.row.sb{justify-content:space-between}
+.miss{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.miss li{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--soft);border-radius:10px;flex-wrap:wrap}
+.warn{background:light-dark(#fff4d6,#3a2f0c);border-radius:12px;padding:8px 12px;font-size:14px;display:none}
+.namebox form{display:flex;gap:10px;flex-wrap:wrap}
+.namebox input,.bank input{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:48px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mut)}
+.stats b{display:block;font:400 30px/1.1 "Jua","Noto Sans TC";color:var(--ink)}
+.daycard{border:2px solid var(--blue);border-radius:18px;padding:16px 18px;display:grid;gap:12px}
+.daycard .big{font:400 44px/1 "Jua","Noto Sans TC";color:var(--red)}
+.preview{display:flex;flex-wrap:wrap;gap:6px}
+.preview span{background:var(--soft);border-radius:99px;padding:3px 12px;font:400 17px "Jua","Noto Sans TC"}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:232px;overflow:auto;padding:2px}
+.dz{border-radius:10px;background:var(--soft);font-size:13px;font-weight:700;line-height:1.1}
+.dz.done{background:var(--ok);color:#fff}.dz.cur{background:var(--red);color:#fff}
+.dz:disabled{opacity:.35;cursor:default}
+.sbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.sbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.big-n{font:400 60px/1 "Jua","Noto Sans TC";color:var(--red)}
+.gcard{border-radius:18px;background:var(--soft);padding:18px;display:grid;gap:10px}
+.gp{font:400 clamp(30px,6vw,44px)/1.15 "Jua","Noto Sans TC";color:var(--blue)}
+.gz{font-size:22px;font-weight:900}
+.gn{margin:0;color:var(--mut)}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.ex .ko{font-size:21px;line-height:1.4}.ex mark{background:light-dark(#ffe9a6,#5a4510);color:inherit;border-radius:4px;padding:0 2px}
+.ex .zt{grid-column:2;color:var(--mut);font-size:15px}
+.ex .spk{grid-row:span 2}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);padding:4px 14px 20px}.mascot{display:flex;align-items:center;gap:8px;text-align:left}.mascot .av{width:64px;height:64px;margin:0;border-width:3px}.bubble::before{display:none}.opt{font-size:16px}.opt.ko{font-size:20px}.opts{grid-template-columns:minmax(0,1fr)}.tabs small{display:none}.stats b{font-size:24px}.ex .ko{font-size:19px}}
+</style>
+<main class="console"><div class="box" id="box">
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="w">單字<small>每天 20 個</small></button>
+    <button role="tab" data-t="g">文法<small>每天 5 個・例句 3 句</small></button>
+    <button role="tab" data-t="r">複習測驗<small>學過的隨機考</small></button>
+  </div>
+  <div class="filt">
+    <div class="grp" id="fTrk">課程 <button class="chip" data-v="1">TOPIK Ⅰ 初級</button><button class="chip" data-v="2">TOPIK Ⅱ 中級</button></div>
+    <div class="grp" id="fRate">語速 <button class="chip" data-v=".65">慢</button><button class="chip" data-v=".9">正常</button></div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="stat"><span>題目</span><b id="qn">1/10</b></div>
+    <div class="stat"><span>答對</span><b id="score">0</b></div>
+    <div class="stat combo" id="combo"></div>
+  </div>
+  <div class="stage">
+    <div class="mascot" id="mascot">
+      <img class="av" src="bin.jpg" alt="">
+      <div class="bubble" id="say">안녕하세요! 一起來學韓文吧</div>
+    </div>
+    <div class="q" id="q"><p class="ask" id="loading">正在載入單字和文法…</p></div>
+  </div>
+</div></main>
+
+<style>
+.bank h2{font:400 30px/1.1 "Jua","Noto Sans TC";margin:0 0 4px}
+.bank .bar2{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.w{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left}
+.w b{display:block;font:400 21px/1.2 "Jua","Noto Sans TC";color:var(--blue)}.w small{color:var(--mut);font-size:14px}
+.w.known{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.glist{display:grid;gap:8px}
+.glist details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.glist details.known{border-color:var(--ok)}
+.glist summary{cursor:pointer;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;min-height:32px}
+.glist summary b{font:400 21px "Jua","Noto Sans TC";color:var(--blue)}
+.glist .exs{display:grid;gap:6px;margin-top:10px}
+.more{margin:14px auto 0;display:block}
+.foot{color:var(--mut);font-size:13px;text-align:center;padding:0 16px 30px}
+</style>
+<section class="band bank"><div class="wrap">
+  <h2 id="bankT">單字庫</h2>
+  <p class="hint" style="margin:0">點喇叭聽發音。綠框是你已經學過的。</p>
+  <div class="bar2">
+    <div class="grp" id="bKind"><button class="chip" data-v="w">單字</button><button class="chip" data-v="g">文法</button></div>
+    <div class="grp" id="bTrk"><button class="chip" data-v="1">TOPIK Ⅰ</button><button class="chip" data-v="2">TOPIK Ⅱ</button></div>
+    <input id="search" type="search" placeholder="搜尋韓文或中文，例如：吃、가다、因為" aria-label="搜尋">
+    <span class="hint" id="cnt"></span>
+  </div>
+  <div id="bankList"></div>
+  <button class="go alt more" id="more" style="display:none">顯示更多</button>
+</div></section>
+<style>
+.cbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border:2px solid var(--tea);border-radius:22px;padding:clamp(16px,3vw,28px);max-width:1000px;margin:0 auto}
+.cbox>img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--tea);background:#fff}
+.cbox h2{font:400 clamp(24px,4vw,32px)/1.15 "Jua","Noto Sans TC";margin:0 0 6px;color:var(--blue)}
+.cbox form{display:grid;gap:10px;margin-top:12px}
+.cbox textarea,.cbox input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.cbox textarea{min-height:110px;resize:vertical}
+.mail{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.mail b{font-size:17px;user-select:all}
+.mail a{color:var(--blue);font-weight:700}
+.myq{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.myq li{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}
+@media(max-width:600px){.cbox{grid-template-columns:minmax(0,1fr)}.cbox>img{width:72px;height:72px}}
+</style>
+<section class="band" id="contact"><div class="cbox">
+  <img src="bin.jpg" alt="Bin 老師">
+  <div>
+    <h2>有問題嗎？直接問 Bin 老師！</h2>
+    <p class="hint" style="margin:0">單字、文法、發音，或任何韓語學習的問題都可以問。</p>
+    <form id="qf">
+      <textarea id="qt" maxlength="1000" placeholder="例如：「-(으)니까」和「-아서/어서」有什麼不同？" aria-label="你的問題"></textarea>
+      <input id="qm" type="email" maxlength="120" placeholder="你的 email（選填，老師可以回信給你）" aria-label="你的 email">
+      <div class="row l"><button class="go red" id="qs">送出問題</button><span class="hint" id="qmsg" role="status"></span></div>
+    </form>
+    <ul class="myq" id="myq"></ul>
+    <div class="mail">也可以直接寫 email 給老師：<b>korea.konnected@gmail.com</b><button class="go alt" id="cpy" style="min-height:36px;padding:4px 14px">複製</button><a href="mailto:korea.konnected@gmail.com?subject=%E5%95%8F%20Bin%20%E8%80%81%E5%B8%AB">開啟郵件 App</a></div>
+  </div>
+</div></section>
+
+<p class="foot">學習進度會存在這台裝置，換裝置時請用「學習代碼」。發音使用裝置內建的韓文語音；如果聽不到聲音，請在手機或電腦的語言設定中新增「韓文」語音。單字與文法依 TOPIK Ⅰ、Ⅱ 詞彙及文法表整理。</p>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const plain=s=>s.replace(/[\[\]]/g,'');
+const sayTxt=s=>plain(s).replace(/["「」]/g,' ').replace(/\//g,', ').replace(/〜|~/g,'');
+const markEx=s=>esc(s).replace(/\[([^\]]+)\]/,'<mark>$1</mark>');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const TRK={1:'TOPIK Ⅰ 初級',2:'TOPIK Ⅱ 中級'};
+const PER={w:20,g:5};
+const q=$('q');
+const top=()=>{const b=$('box').getBoundingClientRect();if(b.top<0)$('box').scrollIntoView({block:'start'})};
+let DATA=null,ITEMS={},CUR={},byId=new Map();
+
+/* saved progress: this browser always; Bin 老師's Google Sheet when it is set up (config.js) */
+const API=((window.KV_CONFIG&&KV_CONFIG.apiUrl)||'').trim();
+const blankProg=()=>({w1:{done:[],learned:[]},w2:{done:[],learned:[]},g1:{done:[],learned:[]},g2:{done:[],learned:[]}});
+let S={v:3,name:'',prog:blankProg(),miss:{},days:{},cfg:{},myq:[],t:0};
+try{const o=JSON.parse(localStorage.getItem('kvx3')||'null');if(o&&o.v===3)S=Object.assign(S,o)}catch(e){}
+S.prog=Object.assign(blankProg(),S.prog||{});S.myq=S.myq||[];
+const cfg=Object.assign({tab:'w',trk:'1',rate:'.9',bk:'w',bt:'1'},S.cfg||{});S.cfg=cfg;
+const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>{let c='';const r=new Uint32Array(8);try{crypto.getRandomValues(r)}catch(e){for(let i=0;i<8;i++)r[i]=Math.random()*1e9}for(let i=0;i<8;i++)c+=CODECH[r[i]%CODECH.length];return c};
+let SID='';try{SID=localStorage.getItem('kvx_sid')||''}catch(e){}
+if(!/^[A-Z0-9]{8}$/.test(SID)){SID=newCode();try{localStorage.setItem('kvx_sid',SID)}catch(e){}}
+const showCode=c=>c.slice(0,4)+'-'+c.slice(4);
+const local=()=>{try{localStorage.setItem('kvx3',JSON.stringify(S))}catch(e){}};
+async function api(body){const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'fail');return j}
+async function apiGet(params){const r=await fetch(API+(API.includes('?')?'&':'?')+new URLSearchParams(params));const j=await r.json();if(!j||!j.ok)throw new Error((j&&j.error)||'fail');return j}
+const packState=()=>({v:3,name:S.name,prog:Object.fromEntries(Object.entries(S.prog).map(([k,v])=>[k,{done:v.done}])),miss:Object.fromEntries(Object.entries(S.miss).filter(([k,v])=>v>0)),days:S.days,t:S.t});
+function rebuildLearned(){if(!DATA)return;for(const kk in S.prog){const P=S.prog[kk],L=new Set(P.learned.filter(id=>byId.has(id)));P.done.forEach(d=>dayItems(kk,d).forEach(x=>L.add(x.id)));P.learned=[...L]}}
+function stuSync(act){if(!API||!S.name)return Promise.reject(new Error('none'));
+  const c=k=>S.prog[k].done.length,m=k=>Math.max(0,...S.prog[k].done),l=k=>S.prog[k].learned.length;
+  return api({action:'sync',sid:SID,name:S.name,act:act||'',open:act==='開啟網站',days:{w1:c('w1'),w2:c('w2'),g1:c('g1'),g2:c('g2')},maxDay:{w1:m('w1'),w2:m('w2'),g1:m('g1'),g2:m('g2')},
+    learnedW:l('w1')+l('w2'),learnedG:l('g1')+l('g2'),streak:streak(),state:packState()})}
+let syncT=null;
+function save(){S.t=Date.now();local();if(API&&S.name){clearTimeout(syncT);syncT=setTimeout(()=>stuSync('').catch(()=>{}),8000)}}
+
+/* speech: the device's Korean voice */
+let koV=null;
+const pickV=()=>{try{const vs=speechSynthesis.getVoices();koV=vs.find(v=>/^ko/i.test(v.lang)&&/google|yuna|heami|sunhi/i.test(v.name))||vs.find(v=>/^ko/i.test(v.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
+function sys(t){
+  if(!('speechSynthesis' in window))return noVoice();
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(koV)u.voice=koV;u.rate=+cfg.rate;speechSynthesis.speak(u)}catch(e){noVoice()}
+  if(!koV&&speechSynthesis.getVoices().length)noVoice();
+}
+function speak(k){const t=sayTxt(k);if(!t.trim())return;
+  sys(t)}
+function noVoice(){const w=document.querySelector('.warn');if(w)w.style.display='block'}
+const WARN='<div class="warn">你的裝置好像沒有韓文語音，可以在系統的語言設定中新增「韓文（한국어）」語音。</div>';
+let touched=false;document.addEventListener('pointerdown',()=>touched=true);document.addEventListener('keydown',()=>touched=true);
+const spkBtn=(k,cls='')=>`<button class="spk ${cls}" data-k="${esc(k)}" aria-label="聽發音">${SPK}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();e.stopPropagation();speak(b.dataset.k)}},true);
+
+/* mascot */
+const mascot=$('mascot');
+function mood(ok,text){$('say').textContent=text;if(ok){mascot.classList.remove('hop');void mascot.offsetWidth;mascot.classList.add('hop')}}
+const CHEER=['잘했어요! 好棒！','맞아요! 答對了','대박! 太強了','최고! 你最棒'];
+const OOPS=['괜찮아요~ 再試試','아이고! 差一點','다시 해 봐요! 加油'];
+
+/* curriculum: same order for everyone */
+let seed=20261211;
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const sshuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(D){
+  for(const t of['1','2']){
+    ITEMS['w'+t]=D['w'+t].map(([k,z],i)=>({id:'w'+t+':'+i,kind:'w',trk:t,k,z,v:/다$/.test(k)}));
+    ITEMS['g'+t]=D['g'+t].map(([p,z,n,ex],i)=>({id:'g'+t+':'+p,kind:'g',trk:t,p,z,n,ex:ex.map(([k,zz])=>({k,z:zz,c:(k.match(/\[([^\]]+)\]/)||[])[1]||''}))}));
+  }
+  CUR.w1=sshuf(ITEMS.w1);CUR.w2=sshuf(ITEMS.w2);CUR.g1=ITEMS.g1;CUR.g2=ITEMS.g2;
+  for(const k in ITEMS)ITEMS[k].forEach(x=>byId.set(x.id,x));
+}
+const key=(kind,t)=>kind+t;
+const days=kk=>Math.ceil(CUR[kk].length/PER[kk[0]]);
+const dayItems=(kk,d)=>CUR[kk].slice((d-1)*PER[kk[0]],d*PER[kk[0]]);
+const nextDay=kk=>{const P=S.prog[kk];for(let d=1;d<=days(kk);d++)if(!P.done.includes(d))return d;return 0};
+function streak(){let n=0;const d=new Date();if(!S.days[today()])d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!S.days[k])break;n++;d.setDate(d.getDate()-1)}return n}
+const learnedAll=kind=>['1','2'].flatMap(t=>S.prog[kind+t].learned).filter(id=>byId.has(id));
+
+/* header */
+function upd(){
+  $('who').textContent=S.name?S.name+' ・ ':'';$('rename').style.display=S.name?'':'none';
+  const wn=learnedAll('w').length,gn=learnedAll('g').length,wt=ITEMS.w1.length+ITEMS.w2.length,gt=ITEMS.g1.length+ITEMS.g2.length;
+  $('knownN').textContent=wn;$('totalN').textContent=wt;$('gramN').textContent=gn;$('gTotN').textContent=gt;
+  $('knownBar').style.width=(100*(wn+gn)/(wt+gt))+'%';bank()}
+$('rename').onclick=()=>{sess=null;nameScreen(true)};
+
+/* controls */
+function chips(id,k,after){const g=$(id);const sync=()=>g.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg[k]));sync();
+  g.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cfg[k]=b.dataset.v;sync();local();if(after)after()}}
+chips('fTrk','trk',()=>{if(DATA)go(cfg.tab)});chips('fRate','rate');
+chips('bKind','bk',()=>{shown=120;bank()});chips('bTrk','bt',()=>{shown=120;bank()});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&DATA)go(b.dataset.t)};
+function hud(show,o={}){const h=$('hud');h.style.display=show?'flex':'none';if(!show)return;
+  $('qn').textContent=o.qn;$('score').textContent=o.score;$('combo').textContent=o.combo>1?o.combo+' 連擊！':''}
+let sess=null;
+function go(tab){cfg.tab=tab;local();sess=null;
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  $('fTrk').style.display=tab==='r'?'none':'flex';hud(false);
+  if(!S.name)return nameScreen();
+  if(tab==='r')reviewHome();else home(tab)}
+
+/* name */
+function nameScreen(edit){hud(false);mood(true,'안녕하세요! 我是 Bin 老師');
+  q.innerHTML=`<div class="namebox" style="display:grid;gap:12px"><h2 class="ttl">이름이 뭐예요?<br><span style="font-size:.7em;color:var(--ink)">你叫什麼名字？</span></h2>
+  <p class="hint" style="margin:0">輸入名字後，每天的學習進度都會幫你記下來，下次進來可以接著學。</p>
+  <form id="nf"><input id="nm" maxlength="20" placeholder="例如：小美" autocomplete="nickname" aria-label="名字"><button class="go">${edit?'儲存':'開始學習'}</button></form>${edit?'':'<p class="hint" style="margin:0">在別的裝置學過了嗎？<button class="go alt" id="haveCode" style="min-height:36px;padding:4px 12px">輸入學習代碼</button></p>'}</div>`;
+  if($('haveCode'))$('haveCode').onclick=codeScreen;
+  $('nm').value=S.name;$('nf').onsubmit=e=>{e.preventDefault();const v=$('nm').value.trim();if(!v)return;S.name=v;save();upd();stuSync('設定名字').catch(()=>{});go(cfg.tab)}}
+
+/* ---- home for words / grammar ---- */
+function home(kind){const kk=key(kind,cfg.trk),P=S.prog[kk],nd=nextDay(kk),D=days(kk),noun=kind==='w'?'單字':'文法';
+  mood(true,nd===1?`從 ${TRK[cfg.trk]} DAY 1 開始吧！`:S.days[today()]?'今天也很認真喔！':'오늘도 화이팅! 今天也加油');
+  const prev=nd?dayItems(kk,nd).map(x=>`<span>${esc(kind==='w'?x.k:x.p)}</span>`).join(''):'';
+  q.innerHTML=`<p class="ttl" style="font-size:28px">안녕하세요, <span id="hn"></span>!</p>
+  <div class="stats"><div><b>${P.done.length}<small style="font-size:16px"> / ${D}</small></b>${noun} DAY 完成</div><div><b>${P.learned.length}</b>學過的${noun}</div><div><b>${streak()}</b>連續學習天數</div></div>
+  ${nd?`<div class="daycard"><div class="row sb"><div><span class="big">DAY ${nd}</span> <span class="ko hint">${nd}일차</span></div><span class="hint">${TRK[cfg.trk]}・今天的 ${PER[kind]} 個${noun}</span></div>
+  <div class="preview">${prev}</div>
+  <div class="row l"><button class="go red" id="sd">開始 DAY ${nd}</button>${learnedAll('w').length+learnedAll('g').length?'<button class="go alt" id="tr">複習學過的</button>':''}</div></div>`
+  :`<div class="daycard"><span class="big">全部完成！</span><p style="margin:0">${TRK[cfg.trk]} 的 ${D} 個 DAY 都學完了，到「複習測驗」把它們練熟吧。</p><div class="row l"><button class="go" id="tr">去複習</button></div></div>`}
+  <p class="ask">學習地圖・共 ${D} 個 DAY（綠色是學完的，點一下可以再學一次）</p>
+  <div class="path" id="path">${Array.from({length:D},(_,i)=>{const d=i+1,dn=P.done.includes(d);return`<button class="dz${dn?' done':d===nd?' cur':''}" data-d="${d}" ${dn||d===nd?'':'disabled'}>DAY<br>${d}</button>`}).join('')}</div>`;
+  $('hn').textContent=S.name;
+  if($('sd'))$('sd').onclick=()=>startDay(kind,nd);if($('tr'))$('tr').onclick=()=>go('r');
+  $('path').onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!b.disabled)startDay(kind,+b.dataset.d)};
+  const cur=$('path').querySelector('.cur');if(cur)$('path').scrollTop=Math.max(0,cur.offsetTop-$('path').offsetTop-80)}
+
+function startDay(kind,d){const kk=key(kind,cfg.trk);sess={kind,kk,d,items:dayItems(kk,d),i:0};
+  mood(true,kind==='w'?`DAY ${d}！先認識 ${sess.items.length} 個單字`:`DAY ${d}！今天學 ${sess.items.length} 個文法`);learn()}
+function headBar(s,step,i,n){return`<div class="row sb"><b>${TRK[s.kk[1]]} ・ DAY ${s.d} ・ ${step}</b><span class="hint">${i} / ${n}</span></div><div class="sbar"><i style="width:${100*i/n}%"></i></div>`}
+function learn(){const s=sess,x=s.items[s.i],n=s.items.length,last=s.i+1>=n;hud(false);top();
+  const nav=`<div class="row">${s.i?'<button class="go alt" id="pv">上一個</button>':''}<button class="go" id="nx">${last?'開始小測驗':'下一個'}</button></div>${WARN}`;
+  if(s.kind==='w'){
+    q.innerHTML=headBar(s,'第一步：認識單字',s.i+1,n)+`<button class="flip" id="flip" aria-label="翻面"><div class="in"><div class="face front"><span class="tag">${TRK[x.trk]}</span><span class="ko">${esc(x.k)}</span><small class="hint">點一下看意思</small></div><div class="face back"><span class="zh">${esc(x.z)}</span><span class="ko">${esc(x.k)}</span></div></div></button>
+    <div class="row">${spkBtn(x.k)}</div>`+nav;
+    $('flip').onclick=()=>{$('flip').classList.toggle('on');speak(x.k)};
+    if(touched)setTimeout(()=>speak(x.k),200);
+  }else{
+    q.innerHTML=headBar(s,'第一步：學文法',s.i+1,n)+gCard(x)+nav;
+    if(touched)setTimeout(()=>speak(x.ex[0].k),250);
+  }
+  if($('pv'))$('pv').onclick=()=>{s.i--;learn()};
+  $('nx').onclick=()=>{if(!last){s.i++;learn();return}
+    s.queue=s.kind==='w'?shuf(s.items).map(x=>({x,t:pick(['wm','wm','wl'])})):shuf(s.items.flatMap(x=>[{x,t:'gb'},{x,t:pick(['gm','gl'])}]));
+    s.qi=0;s.wrong=0;mood(true,'第二步：小測驗！答錯的會再出現');dayQ()}}
+function gCard(x){return`<div class="gcard"><div class="row sb"><span class="gp">${esc(x.p)}</span><span class="tag">${TRK[x.trk]}・文法</span></div>
+  <div class="gz">${esc(x.z)}</div><p class="gn">${esc(x.n)}</p>
+  ${x.ex.map(e=>`<div class="ex">${spkBtn(e.k,'sm')}<span class="ko">${markEx(e.k)}</span><span class="zt">${esc(e.z)}</span></div>`).join('')}</div>`}
+function dayQ(){const s=sess,left=s.queue.length-s.qi;if(!left)return finishDay();
+  const it=s.queue[s.qi];hud(false);
+  ask(headBar(s,'第二步：小測驗',s.qi,s.queue.length).replace(/<span class="hint">[^<]*<\/span>/,`<span class="hint">還剩 ${left} 題</span>`),build1(it.x,it.t),
+    ok=>{if(!ok){s.wrong++;s.queue.push({x:it.x,t:it.t});S.miss[it.x.id]=(S.miss[it.x.id]||0)+1}},
+    ()=>{s.qi++;dayQ()},()=>s.queue.length-s.qi>1?'下一題':'完成')}
+function finishDay(){const s=sess,P=S.prog[s.kk];
+  if(!P.done.includes(s.d))P.done.push(s.d);
+  const L=new Set(P.learned);s.items.forEach(x=>L.add(x.id));P.learned=[...L];S.days[today()]=1;save();upd();stuSync(`完成 ${TRK[s.kk[1]]} ${s.kind==='w'?'單字':'文法'} DAY ${s.d}`).catch(()=>{});
+  const nd=nextDay(s.kk);mood(true,'수고했어요! 辛苦了！');
+  q.innerHTML=`<div><span class="big-n">DAY ${s.d}</span><h2 class="ttl" style="margin-top:6px">${s.kind==='w'?'單字':'文法'}完成了！</h2></div>
+  <p class="hint" style="margin:0">${s.wrong?`小測驗答錯 ${s.wrong} 次，都已經重新練過了。`:'小測驗全部一次答對，太厲害了！'}連續學習 ${streak()} 天。</p>
+  <ul class="miss">${s.items.map(x=>`<li>${spkBtn(s.kind==='w'?x.k:x.ex[0].k,'sm')}<span class="ko" style="font-size:21px;color:var(--blue)">${esc(s.kind==='w'?x.k:x.p)}</span><span>${esc(x.z)}</span></li>`).join('')}</ul>
+  <div class="row l">${nd?`<button class="go red" id="nd">繼續 DAY ${nd}</button>`:''}<button class="go" id="rv">複習測驗</button><button class="go alt" id="hm">回學習地圖</button></div>`;
+  const kind=s.kind;if($('nd'))$('nd').onclick=()=>startDay(kind,nd);$('rv').onclick=()=>go('r');$('hm').onclick=()=>go(kind);sess=null}
+
+/* ---- questions ---- */
+function distinct(pool,f,exclude,n){const seen=new Set(exclude),out=[];for(const x of shuf(pool)){const v=f(x);if(v&&!seen.has(v)){seen.add(v);out.push(v)}if(out.length===n)break}return out}
+function build1(x,t){
+  if(t==='wm'||t==='wl'){const pool=ITEMS['w'+x.trk].filter(y=>y.v===x.v);
+    if(t==='wm')return{ask:'這個字是什麼意思？',show:`<div class="word"><span class="ko">${esc(x.k)}</span>${spkBtn(x.k)}</div>`,opts:shuf([x.z,...distinct(pool,y=>y.z,[x.z],3)]),ans:x.z,pre:x.k,post:x.k,fb:`<span class="ko" style="font-size:22px">${esc(x.k)}</span>　${esc(x.z)}`};
+    return{ask:'聽聽看，是哪一個字？（可以重複聽）',show:`<div class="word">${spkBtn(x.k,'big')}<span class="hint">按紅色按鈕播放</span></div>`,opts:shuf([x.k,...distinct(pool,y=>y.k,[x.k],3)]),ans:x.k,ko:1,pre:x.k,post:x.k,fb:`<span class="ko" style="font-size:22px">${esc(x.k)}</span>　${esc(x.z)}`}}
+  const pool=ITEMS['g'+x.trk];
+  if(t==='gb'){const e=pick(x.ex);const others=pool.filter(y=>y!==x).flatMap(y=>y.ex.map(z=>z.c));
+    return{ask:'選出適合填入空格的文法',show:`<div class="sent">${esc(e.k.split('[')[0])}<span class="blank">？</span>${esc(e.k.split(']')[1]||'')}</div><span class="hint">${esc(e.z)}</span>`,
+      opts:shuf([e.c,...distinct(others.map(c=>({c,d:Math.abs(c.length-e.c.length)+Math.random()*2})).sort((m,r)=>m.d-r.d).slice(0,14),y=>y.c,[e.c],3)]),ans:e.c,ko:1,post:e.k,fb:`<span class="ko" style="font-size:20px">${markEx(e.k)}</span><br><span class="hint">${esc(x.p)}：${esc(x.z)}</span>`,raw:1}}
+  if(t==='gm')return{ask:'這個文法是什麼意思？',show:`<div class="word"><span class="ko" style="font-size:clamp(30px,6vw,46px)">${esc(x.p)}</span></div><span class="hint">例：${esc(plain(x.ex[0].k))}</span>`,
+    opts:shuf([x.z,...distinct(pool,y=>y.z,[x.z],3)]),ans:x.z,post:x.ex[0].k,fb:`<span class="ko" style="font-size:22px">${esc(x.p)}</span>　${esc(x.z)}`};
+  const e=pick(x.ex);const others=pool.filter(y=>y!==x).flatMap(y=>y.ex);
+  return{ask:'聽句子，選出正確的中文意思（可以重複聽）',show:`<div class="word">${spkBtn(e.k,'big')}<span class="hint">按紅色按鈕播放</span></div>`,
+    opts:shuf([e.z,...distinct(others,y=>y.z,[e.z],3)]),ans:e.z,pre:e.k,post:e.k,fb:`<span class="ko" style="font-size:20px">${markEx(e.k)}</span><br><span class="hint">${esc(e.z)}</span>`,raw:1}}
+function ask(head,d,onAns,onNext,nextLabel){
+  top();  q.innerHTML=`${head}<p class="ask">${d.ask}</p>${d.show}<div class="opts">${d.opts.map((o,i)=>`<button class="opt${d.ko?' ko':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>${WARN}`;
+  if(touched&&d.pre)setTimeout(()=>speak(d.pre),250);
+  q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const ok=d.opts[+b.dataset.i]===d.ans;
+    q.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(d.opts[+x.dataset.i]===d.ans)x.classList.add('right')});
+    if(ok)mood(true,pick(CHEER));else{b.classList.add('wrong');mood(false,pick(OOPS))}
+    onAns(ok);save();if(d.post)speak(d.post);
+    $('fb').innerHTML=`<p style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'答對了！':'正確答案：'}</p><div style="flex:1 1 260px">${d.fb}</div>${d.post?spkBtn(d.post,'sm'):''}<button class="go" id="nx">${nextLabel()}</button>`;
+    $('nx').onclick=onNext;$('nx').focus()})}
+
+/* ---- review: random test from everything learned ---- */
+function reviewHome(){hud(false);
+  const W=learnedAll('w'),G=learnedAll('g');
+  if(!W.length&&!G.length){mood(false,'還沒有學過的內容喔');q.innerHTML=`<h2 class="ttl">複習測驗</h2><p>先完成單字或文法的 DAY 1，學過的內容就會出現在這裡，隨機出題考你。</p><div class="row l"><button class="go red" id="g1">去學單字 DAY 1</button><button class="go" id="g2">去學文法 DAY 1</button></div>`;$('g1').onclick=()=>go('w');$('g2').onclick=()=>go('g');return}
+  cfg.rk=cfg.rk||'a';
+  const ids=cfg.rk==='w'?W:cfg.rk==='g'?G:[...W,...G];const hard=ids.filter(id=>S.miss[id]>0).length;
+  mood(true,'복습 시간! 隨機出題考考你');
+  const opts=[10,20,30].filter(n=>n<ids.length);
+  q.innerHTML=`<h2 class="ttl">複習測驗</h2>
+  <div class="stats"><div><b>${W.length}</b>學過的單字</div><div><b>${G.length}</b>學過的文法</div><div><b>${hard}</b>常錯的</div></div>
+  <div class="grp" id="rk">範圍 <button class="chip" data-v="a">全部</button><button class="chip" data-v="w" ${W.length?'':'disabled'}>只考單字</button><button class="chip" data-v="g" ${G.length?'':'disabled'}>只考文法</button></div>
+  <p class="ask">從學過的內容中隨機出題，常錯的會比較常出現。要考幾題？</p>
+  ${ids.length?`<div class="row l" id="rn">${opts.map(n=>`<button class="go" data-n="${n}">${n} 題</button>`).join('')}<button class="go red" data-n="${ids.length}">全部 ${ids.length} 題</button></div>`:'<p>這個範圍還沒有學過的內容。</p>'}`;
+  $('rk').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.rk));
+  $('rk').onclick=e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;cfg.rk=b.dataset.v;local();reviewHome()};
+  if($('rn'))$('rn').onclick=e=>{const b=e.target.closest('[data-n]');if(b)startReview(ids.map(id=>byId.get(id)),+b.dataset.n)}}
+function wpick(list,n){const a=list.map(x=>({x,k:Math.random()**(1/(1+2*(S.miss[x.id]||0)))}));a.sort((p,r)=>r.k-p.k);return a.slice(0,n).map(o=>o.x)}
+const tFor=x=>x.kind==='w'?pick(['wm','wm','wl']):pick(['gb','gb','gm','gl']);
+function startReview(list,n){sess={kind:'rev',list:wpick(list,n).map(x=>({x,t:tFor(x)})),i:0,score:0,combo:0,miss:[]};revQ()}
+function revQ(){const s=sess;if(s.i>=s.list.length)return revEnd();const it=s.list[s.i];
+  const h=()=>hud(true,{qn:(s.i+1)+'/'+s.list.length,score:s.score,combo:s.combo});h();
+  ask('',build1(it.x,it.t),ok=>{if(ok){s.score++;s.combo++;if(S.miss[it.x.id])S.miss[it.x.id]--}else{s.combo=0;s.miss.push(it.x);S.miss[it.x.id]=(S.miss[it.x.id]||0)+1}h()},
+    ()=>{s.i++;revQ()},()=>s.i+1<s.list.length?'下一題':'看結果')}
+function revEnd(){const s=sess,n=s.list.length,p=Math.round(100*s.score/n);hud(false);stuSync(`複習測驗 ${s.score}/${n}`).catch(()=>{});
+  mood(p>=60,p===100?'완벽해요! 全部答對！':p>=80?'아주 잘했어요! 很棒！':p>=60?'좋아요! 再加油一點':'괜찮아요~ 多複習就會記住');
+  const m=[...new Map(s.miss.map(x=>[x.id,x])).values()];
+  q.innerHTML=`<div><span class="big-n">${p}%</span><h2 class="ttl" style="margin-top:6px">${s.score} / ${n} 題答對</h2></div>
+  ${m.length?`<p class="ask">要多練的（點喇叭聽發音）</p><ul class="miss">${m.map(x=>`<li>${spkBtn(x.kind==='w'?x.k:x.ex[0].k,'sm')}<span class="ko" style="font-size:21px;color:var(--blue)">${esc(x.kind==='w'?x.k:x.p)}</span><span>${esc(x.z)}</span></li>`).join('')}</ul>`:''}
+  <div class="row l">${m.length?'<button class="go" id="rw">只練錯的</button>':''}<button class="go red" id="ag">再測一次</button><button class="go alt" id="hm">回學習地圖</button></div>`;
+  if($('rw'))$('rw').onclick=()=>{sess={kind:'rev',list:shuf(m).map(x=>({x,t:tFor(x)})),i:0,score:0,combo:0,miss:[]};mood(true,'加油，這次一定記得！');revQ()};
+  $('ag').onclick=()=>reviewHome();$('hm').onclick=()=>go('w');sess=null}
+
+/* ---- word & grammar bank ---- */
+let shown=120;
+function bank(){if(!DATA)return;const s=$('search').value.trim(),kk=cfg.bk+cfg.bt,L=new Set(S.prog[kk].learned);
+  $('bankT').textContent=cfg.bk==='w'?'單字庫':'文法庫';
+  const all=ITEMS[kk].filter(x=>!s||(x.kind==='w'?(x.k.includes(s)||x.z.includes(s)):(x.p.includes(s)||x.z.includes(s)||x.n.includes(s)||x.ex.some(e=>e.k.includes(s)||e.z.includes(s)))));
+  const l=all.slice(0,shown);$('cnt').textContent=`共 ${all.length} 個`;$('more').style.display=all.length>shown?'block':'none';
+  $('bankList').innerHTML=cfg.bk==='w'
+    ?`<div class="grid">${l.map(x=>`<div class="w${L.has(x.id)?' known':''}">${spkBtn(x.k,'sm')}<div><b>${esc(x.k)}</b><small>${esc(x.z)}</small></div></div>`).join('')}</div>`
+    :`<div class="glist">${l.map(x=>`<details class="${L.has(x.id)?'known':''}"><summary><b>${esc(x.p)}</b><span>${esc(x.z)}</span></summary><p class="gn">${esc(x.n)}</p><div class="exs">${x.ex.map(e=>`<div class="ex">${spkBtn(e.k,'sm')}<span class="ko">${markEx(e.k)}</span><span class="zt">${esc(e.z)}</span></div>`).join('')}</div></details>`).join('')}</div>`}
+$('search').oninput=()=>{shown=120;bank()};$('more').onclick=()=>{shown+=240;bank()};
+
+/* ---- ask Bin 老師 ---- */
+const MAIL='korea.konnected@gmail.com';
+$('askBtn').onclick=()=>{$('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('qt').focus(),400)};
+$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);$('cpy').textContent='已複製！'}catch(e){$('cpy').textContent='請手動複製'}setTimeout(()=>$('cpy').textContent='複製',2000)};
+function renderMyQ(){const l=S.myq||[];$('myq').innerHTML=l.length?'<li style="background:none;padding:0;color:var(--mut)">你問過的問題</li>':'';
+  l.slice(-5).reverse().forEach(x=>{const li=document.createElement('li');li.textContent=new Date(x.t).toLocaleDateString('zh-TW')+'　'+x.text;$('myq').appendChild(li)})}
+$('qf').onsubmit=async e=>{e.preventDefault();const t=$('qt').value.trim(),m=$('qm').value.trim(),msg=$('qmsg');
+  if(!t){msg.textContent='請先寫下你的問題';return}
+  if(!S.name){msg.textContent='請先在上面輸入你的名字';return}
+  if(!API){msg.textContent='目前無法直接送出，請把問題寄到 '+MAIL;return}
+  $('qs').disabled=true;msg.textContent='送出中…';
+  try{await api({action:'ask',sid:SID,name:S.name,text:t,mail:m});S.myq=[...(S.myq||[]),{t:Date.now(),text:t}].slice(-20);local();$('qt').value='';msg.textContent='已送出！Bin 老師會盡快回覆你。';renderMyQ()}
+  catch(err){msg.textContent='送出失敗，請把問題寄到 '+MAIL}
+  $('qs').disabled=false};
+
+/* ---- learning code: continue on another phone or computer ---- */
+$('codeBtn').onclick=()=>{sess=null;codeScreen()};
+function codeScreen(){hud(false);mood(true,'換手機也可以接著學！');
+  q.innerHTML=`<h2 class="ttl">我的學習代碼</h2>
+  <div class="daycard"><span class="hint">你的代碼</span><div class="row l"><span class="big" style="letter-spacing:.06em">${showCode(SID)}</span><button class="go alt" id="cc">複製代碼</button></div>
+  <p style="margin:0">在其他手機或電腦打開這個網站，輸入這個代碼，就能接著學。請把代碼記下來，不要給別人。</p></div>
+  <div class="namebox" style="display:grid;gap:10px"><b>在這台裝置輸入別的代碼</b><form id="cf"><input id="ci" maxlength="9" placeholder="例如：AB12-CD34" autocomplete="off" aria-label="學習代碼" style="text-transform:uppercase"><button class="go">載入進度</button></form><p class="hint" id="cmsg" role="status" style="margin:0"></p></div>
+  <div class="row l"><button class="go alt" id="cb">回學習頁面</button></div>`;
+  $('cc').onclick=async()=>{try{await navigator.clipboard.writeText(showCode(SID));$('cc').textContent='已複製！'}catch(e){$('cc').textContent='請手動抄下來'}};
+  $('cb').onclick=()=>go(cfg.tab);
+  $('cf').onsubmit=async e=>{e.preventDefault();const code=$('ci').value.toUpperCase().replace(/[^A-Z0-9]/g,''),msg=$('cmsg');
+    if(code.length!==8){msg.textContent='代碼是 8 個英文或數字';return}
+    if(code===SID){msg.textContent='這就是你現在的代碼';return}
+    if(!API){msg.textContent='目前無法載入，請聯絡 Bin 老師';return}
+    msg.textContent='載入中…';
+    try{const r=await apiGet({action:'load',sid:code});if(!r.state){msg.textContent='找不到這個代碼';return}
+      const st=r.state;msg.innerHTML='';const p=document.createElement('span');p.textContent=`找到「${st.name||''}」的進度。要用它取代這台裝置目前的進度嗎？ `;msg.appendChild(p);
+      const yes=document.createElement('button');yes.className='go red';yes.textContent='確定載入';yes.style.marginTop='8px';msg.appendChild(yes);
+      yes.onclick=()=>{SID=code;try{localStorage.setItem('kvx_sid',SID)}catch(_){}
+        S=Object.assign({v:3,name:'',prog:blankProg(),miss:{},days:{},cfg,myq:[],t:0},{name:st.name||S.name,miss:st.miss||{},days:st.days||{},t:Date.now()});
+        S.prog=blankProg();for(const k in st.prog||{})if(S.prog[k])S.prog[k].done=(st.prog[k].done||[]).filter(Number.isInteger);
+        S.cfg=cfg;rebuildLearned();local();upd();mood(true,'載入完成！歡迎回來');go(cfg.tab)}}
+    catch(err){msg.textContent='找不到這個代碼，或網路有問題'}}}
+
+/* load data */
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{DATA=D;build(D);rebuildLearned();upd();go(cfg.tab);renderMyQ();if(API&&S.name)stuSync('開啟網站').catch(()=>{})})
+  .catch(()=>{q.innerHTML='<p class="ask">資料載入失敗，請重新整理頁面。</p>'});
+}
+</script>
+</body>
+</html>

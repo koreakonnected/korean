@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bin 老師後台・學生管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm teacher's office, quick to scan
+   IDEA: a class register — who came, when, how far
+   PICTURE: the student table itself
+   COLOUR and TYPE: same blue/red/yellow as the student site; Jua for titles
+   LAYOUT: header band, KPIs, table, questions */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f131d);--ink:light-dark(#141a2b,#eef1f8);--mut:light-dark(#5b6479,#a3abbd);--card:light-dark(#fff,#1a2030);--line:light-dark(#dde2ee,#2b3346);--blue:light-dark(#1d4fb8,#5b8bf0);--red:light-dark(#d9362b,#ff6b5e);--tea:#ffc93c;--ok:light-dark(#11865a,#3fd197);--soft:light-dark(#e8eefc,#1e2a48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:linear-gradient(180deg,#2458c4,#3f7ee0);color:#fff;padding:28px max(5vw,16px) 70px;position:relative}
+.top::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(90deg,#e0402f 0 28px,#ffc93c 28px 56px,#3e9a67 56px 84px,#fff 84px 112px,#f37ea0 112px 140px,#1d3f9e 140px 168px)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:4px solid var(--tea);background:#fff}
+h1{margin:0;font:400 clamp(28px,4.5vw,40px)/1.1 "Jua","Noto Sans TC",sans-serif}
+.top p{margin:4px 0 0;opacity:.9}
+.top .sp{flex:1}
+.tb{background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 16px;min-height:40px}
+main{max-width:1200px;margin:-48px auto 0;padding:0 max(5vw,16px) 40px;display:grid;gap:16px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--mut);font-size:14px;box-shadow:0 10px 24px -18px rgba(20,30,70,.5)}
+.kpi b{display:block;font:400 36px/1.1 "Jua","Noto Sans TC";color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sb{justify-content:space-between}
+.chip{min-height:36px;padding:4px 12px;border-radius:99px;background:var(--soft);font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff}
+.go{background:var(--blue);color:#fff;border-radius:12px;padding:8px 18px;font-weight:700}
+.go.alt{background:var(--soft);color:var(--ink)}
+input{font:inherit;font-size:16px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.scroll{overflow-x:auto}
+table{width:100%;min-width:960px;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm{font-weight:700;color:var(--blue)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}.dot.on{background:var(--ok)}
+.hint{color:var(--mut);font-size:14px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--mut)}
+.qi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.qi.done{opacity:.55}.qi p{margin:0;white-space:pre-wrap}
+.lock{max-width:440px;margin:0 auto;display:grid;gap:12px;text-align:center}
+.lock form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.err{color:var(--red);font-weight:700}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="bin.jpg" alt="Bin 老師">
+  <div><h1>Bin 老師後台</h1><p>學生管理・誰來過、什麼時候、學到哪裡</p></div>
+  <div class="sp"></div>
+  <button class="tb" id="refresh" style="display:none">重新整理</button>
+  <button class="tb" id="logout" style="display:none">登出</button>
+</div></header>
+<main id="app"><div class="card lock"><p class="hint">載入中…</p></div></main>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=((window.KV_CONFIG&&KV_CONFIG.apiUrl)||'').trim();
+const TOT={w1:84,w2:134,g1:16,g2:30};
+const app=$('app');
+let KEY='';try{KEY=sessionStorage.getItem('kv_admin')||''}catch(e){}
+let DATA={students:[],questions:[]},sort='last',qf='',qShow='open',loading=false,timer=null;
+const ago=ms=>{if(!ms)return'—';const m=(Date.now()-ms)/60000;if(m<1)return'剛剛';if(m<60)return Math.floor(m)+' 分鐘前';if(m<1440)return Math.floor(m/60)+' 小時前';return Math.floor(m/1440)+' 天前'};
+const fmt=ms=>ms?new Date(ms).toLocaleString('zh-TW',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+async function get(params){const r=await fetch(API+(API.includes('?')?'&':'?')+new URLSearchParams(params));const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j}
+async function post(body){const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'error');return j}
+
+function lock(msg){$('refresh').style.display='none';$('logout').style.display='none';
+  if(!API){app.innerHTML='<div class="card lock"><h2 style="margin:0">還沒有連接 Google 試算表</h2><p>請先照著「設定方法」把 Apps Script 網址貼到 config.js。</p></div>';return}
+  app.innerHTML=`<div class="card lock"><h2 style="margin:0;font:400 28px Jua,sans-serif;color:var(--blue)">老師登入</h2><p class="hint" style="margin:0">輸入 Code.gs 裡設定的密碼</p>
+  <form id="lf"><input id="pw" type="password" autocomplete="current-password" aria-label="密碼" placeholder="密碼"><button class="go">登入</button></form><p class="err" id="lerr">${esc(msg||'')}</p></div>`;
+  $('pw').focus();
+  $('lf').onsubmit=async e=>{e.preventDefault();const k=$('pw').value;if(!k)return;$('lerr').textContent='確認中…';$('lerr').className='hint';
+    try{DATA=await get({action:'list',key:k});KEY=k;try{sessionStorage.setItem('kv_admin',k)}catch(_){}start()}
+    catch(err){$('lerr').className='err';$('lerr').textContent=err.message==='密碼錯誤'?'密碼錯誤':'連線失敗：'+err.message}}}
+
+function start(){$('refresh').style.display='';$('logout').style.display='';render();clearInterval(timer);timer=setInterval(()=>load(true),60000)}
+async function load(quiet){if(loading)return;loading=true;if(!quiet)$('refresh').textContent='更新中…';
+  try{DATA=await get({action:'list',key:KEY});render()}catch(err){if(err.message==='密碼錯誤'){KEY='';try{sessionStorage.removeItem('kv_admin')}catch(_){}lock('請重新登入')}}
+  loading=false;$('refresh').textContent='重新整理'}
+$('refresh').onclick=()=>load();
+$('logout').onclick=()=>{KEY='';try{sessionStorage.removeItem('kv_admin')}catch(_){}clearInterval(timer);lock()};
+
+const dayCell=(r,k)=>{const v=Number((r.maxDay||{})[k])||0;return v?`DAY ${v}<span class="hint"> /${TOT[k]}</span>`:'<span class="hint">—</span>'};
+function render(){const now=Date.now(),D=864e5,S=DATA.students||[],Q=DATA.questions||[];
+  const rows=S.filter(r=>!qf||String(r.name).includes(qf)||String(r.sid).includes(qf.toUpperCase()));
+  rows.sort((a,b)=>sort==='name'?String(a.name).localeCompare(String(b.name),'zh-Hant'):sort==='prog'?(b.learnedW+b.learnedG)-(a.learnedW+a.learnedG):(b.last||0)-(a.last||0));
+  const qs=[...Q].sort((a,b)=>(b.t||0)-(a.t||0)).filter(x=>qShow==='all'||!x.done);
+  const open=Q.filter(x=>!x.done).length;
+  app.innerHTML=`<div class="kpi"><div><b>${S.length}</b>學生人數</div><div><b>${S.filter(r=>now-(r.last||0)<D).length}</b>24 小時內上線</div><div><b>${S.filter(r=>now-(r.last||0)<7*D).length}</b>7 天內上線</div><div><b style="color:${open?'var(--red)':'inherit'}">${open}</b>未處理的問題</div></div>
+  <section class="card"><div class="row sb" style="margin-bottom:10px"><b style="font-size:18px">學生進度</b>
+    <div class="row"><input id="q" type="search" placeholder="搜尋名字或代碼" aria-label="搜尋">
+    <div class="row" id="sort"><span class="hint">排序</span><button class="chip" data-v="last">最近上線</button><button class="chip" data-v="prog">進度</button><button class="chip" data-v="name">名字</button></div>
+    <button class="go alt" id="copy">複製表格</button></div></div>
+  ${rows.length?`<div class="scroll"><table><thead><tr><th>名字</th><th>最後上線</th><th>第一次來</th><th>來了幾次</th><th>單字 Ⅰ</th><th>單字 Ⅱ</th><th>文法 Ⅰ</th><th>文法 Ⅱ</th><th>學過 單字/文法</th><th>連續天數</th><th>最近在做什麼</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><span class="nm"><span class="dot${now-(r.last||0)<D?' on':''}"></span>${esc(r.name||'（未命名）')}</span><br><span class="code">${esc(r.sid)}</span></td><td>${ago(r.last)}<br><span class="hint">${fmt(r.last)}</span></td><td>${fmt(r.first)}</td><td class="n">${Number(r.visits)||0}</td><td>${dayCell(r,'w1')}</td><td>${dayCell(r,'w2')}</td><td>${dayCell(r,'g1')}</td><td>${dayCell(r,'g2')}</td><td class="n">${Number(r.learnedW)||0} / ${Number(r.learnedG)||0}</td><td class="n">${Number(r.streak)||0} 天</td><td>${esc(r.act)}</td></tr>`).join('')}
+  </tbody></table></div>`:`<p>${S.length?'找不到。':'還沒有學生的紀錄。學生在學習網站輸入名字之後，就會出現在這裡。'}</p>`}</section>
+  <section class="card"><div class="row sb"><b style="font-size:18px">學生的問題</b><div class="row" id="qshow"><button class="chip" data-v="open">未處理 (${open})</button><button class="chip" data-v="all">全部 (${Q.length})</button></div></div>
+  <div style="display:grid;gap:8px;margin-top:10px">${qs.length?qs.map(x=>`<div class="qi${x.done?' done':''}"><div class="row sb"><span class="nm">${esc(x.name)} <span class="code">${esc(x.sid)}</span></span><span class="hint">${fmt(x.t)}</span></div><p>${esc(x.text)}</p>${x.mail?`<span class="hint">回信 email：<b style="user-select:all;color:var(--ink)">${esc(x.mail)}</b></span>`:''}<div><button class="go ${x.done?'alt':''}" data-id="${esc(x.id)}" style="min-height:36px;padding:4px 14px">${x.done?'改回未處理':'標示為已處理'}</button></div></div>`).join(''):'<p class="hint">沒有問題。</p>'}</div></section>
+  <p class="hint">每 60 秒自動更新。資料也可以直接在 Google 試算表裡查看。</p>`;
+  $('q').value=qf;$('q').oninput=e=>{qf=e.target.value.trim();const p=e.target.selectionStart;render();$('q').focus();try{$('q').setSelectionRange(p,p)}catch(_){}};
+  $('sort').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sort));
+  $('sort').onclick=e=>{const b=e.target.closest('.chip');if(b){sort=b.dataset.v;render()}};
+  $('qshow').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===qShow));
+  $('qshow').onclick=e=>{const b=e.target.closest('.chip');if(b){qShow=b.dataset.v;render()}};
+  $('copy').onclick=async()=>{const head=['名字','代碼','最後上線','第一次來','來了幾次','單字Ⅰ DAY','單字Ⅱ DAY','文法Ⅰ DAY','文法Ⅱ DAY','學過單字','學過文法','連續天數','最近活動'];
+    const t=[head,...rows.map(r=>[r.name,r.sid,fmt(r.last),fmt(r.first),r.visits,(r.maxDay||{}).w1,(r.maxDay||{}).w2,(r.maxDay||{}).g1,(r.maxDay||{}).g2,r.learnedW,r.learnedG,r.streak,r.act])].map(a=>a.join('\t')).join('\n');
+    try{await navigator.clipboard.writeText(t);$('copy').textContent='已複製！'}catch(e){$('copy').textContent='複製失敗'}};
+  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{const x=Q.find(y=>y.id===b.dataset.id);if(!x)return;const prev=x.done;x.done=!x.done;render();
+    try{await post({action:'done',key:KEY,id:x.id,done:x.done})}catch(e){x.done=prev;render();alertBox('更新失敗，請稍後再試')}})}
+function alertBox(t){const d=document.createElement('p');d.className='err';d.textContent=t;app.prepend(d);setTimeout(()=>d.remove(),4000)}
+
+if(KEY&&API){get({action:'list',key:KEY}).then(j=>{DATA=j;start()}).catch(()=>{KEY='';lock()})}else lock();
+}
+</script>
+</body>
+</html>
